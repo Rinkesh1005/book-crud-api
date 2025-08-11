@@ -1,10 +1,16 @@
 const express = require("express");
 const app = express();
+const cors = require("cors");
 const { initializeDatabase } = require("./db/db.connect");
 const Book = require("./models/book.models");
 
 app.use(express.json());
 
+const corsOptions = {
+  origin: "*"
+}
+
+app.use(cors(corsOptions));
 initializeDatabase();
 
 // to create a book
